@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import '../services/project_service.dart';
@@ -71,10 +71,10 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
   }
 
   Future<void> _import() async {
-    final res = await FilePicker.platform.pickFiles(
+    final XFile? file = await openFile(acceptedTypeGroups: [XTypeGroup(label: "zip", extensions: ["zip"])]);
         type: FileType.custom, allowedExtensions: ['zip']);
-    if (res == null) return;
-    final f = File(res.files.single.path!);
+    if (file == null) return;
+    final f = File(file.path);
     final name = f.uri.pathSegments.last.replaceAll('.zip', '');
     final root = await ProjectService.root();
     await ZipService.unzipTo(f, Directory('${root.path}/$name'));

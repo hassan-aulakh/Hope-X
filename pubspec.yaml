@@ -17,7 +17,7 @@ dependencies:
   highlight: ^0.7.0
   google_fonts: ^6.2.1
   flutter_secure_storage: ^9.2.2
-  file_picker: ^8.1.2
+  file_selector: ^1.0.3
   share_plus: ^10.0.2
   webview_flutter: ^4.10.0
 
