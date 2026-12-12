@@ -15,8 +15,12 @@ jobs:
           channel: stable
       - name: create platform files
         run: flutter create --project-name hope_x --org com.hassanhacker --platforms android .
-      - name: set app label
-        run: sed -i 's/android:label="hope_x"/android:label="HOPE X"/' android/app/src/main/AndroidManifest.xml
+      - name: set app label and sdk
+        run: |
+          sed -i 's/android:label="hope_x"/android:label="HOPE X"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/g' android/app/build.gradle.kts || true
+          sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/g' android/app/build.gradle || true
+          sed -i 's/compileSdkVersion rootProject.ext.compileSdkVersion/compileSdkVersion 36/g' android/app/build.gradle || true
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
