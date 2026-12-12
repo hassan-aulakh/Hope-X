@@ -58,10 +58,15 @@ class _EditorScreenState extends State<EditorScreen> {
   Future<void> _open(File f) async {
     final text = await f.readAsString();
     final ext = p.extension(f.path).replaceAll('.', '');
-    final mode = {'html': 'xml', 'css': 'css', 'js': 'javascript'}[ext] ?? 'xml';
+    final lang = {
+      'html': xml.xml,
+      'css': css.css,
+      'js': js.javascript,
+    }[ext] ?? xml.xml;
+    
     setState(() {
       _current = f;
-      _code = CodeController(text: text, language: mode);
+      _code = CodeController(text: text, language: lang);
       _preview = false;
     });
   }
