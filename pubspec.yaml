@@ -1,0 +1,25 @@
+name: hope_x
+description: HOPE X — build, zip, push, and ship apps from your phone.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  archive: ^3.6.1
+  code_text_field: ^1.1.0
+  highlight: ^0.7.0
+  google_fonts: ^6.2.1
+  flutter_secure_storage: ^9.2.2
+  file_picker: ^8.1.2
+  share_plus: ^10.0.2
+  webview_flutter: ^4.10.0
+
+flutter:
+  uses-material-design: true
