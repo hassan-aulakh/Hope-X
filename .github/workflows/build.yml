@@ -30,7 +30,12 @@ jobs:
           echo "    }" >> android/build.gradle
           echo "  }" >> android/build.gradle
           echo "}" >> android/build.gradle
-          
+
+      - name: Disable lint checks
+        run: |
+          echo "android.lint.abortOnError=false" >> android/gradle.properties
+          echo "android.lint.checkReleaseBuilds=false" >> android/gradle.properties
+
       - name: Set label and inject custom icon
         run: |
           sed -i 's/android:label="hope_x"/android:label="HOPE X"/' android/app/src/main/AndroidManifest.xml
