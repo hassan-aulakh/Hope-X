@@ -9,7 +9,7 @@ class GitHubService {
   final String token;
   GitHubService(this.token);
 
-  static const _api = 'https://api.github.com'\;
+  static const _api = 'https://api.github.com';
 
   Map<String, String> get _h => {
     'Authorization': 'Bearer $token',
