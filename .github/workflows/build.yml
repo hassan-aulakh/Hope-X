@@ -1,0 +1,25 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: create platform files
+        run: flutter create --project-name hope_x --org com.hassanhacker --platforms android .
+      - name: set app label
+        run: sed -i 's/android:label="hope_x"/android:label="HOPE X"/' android/app/src/main/AndroidManifest.xml
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hope-x-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
