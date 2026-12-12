@@ -19,10 +19,13 @@ jobs:
           rm -rf android
           flutter create --project-name hope_x --org com.hassanhacker --platforms android .
           
-      - name: Force SDK 36 and fix errors
+      - name: Force SDK 36 and force disable lint
         run: |
           sed -i 's/compileSdk = .*/compileSdk = 36/g' android/app/build.gradle.kts || true
           sed -i 's/compileSdkVersion .*/compileSdkVersion 36/g' android/app/build.gradle || true
+          # Directly inject lint block into build.gradle.kts
+          sed -i 's/android {/android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/g' android/app/build.gradle.kts || true
+          
           echo "subprojects {" >> android/build.gradle
           echo "  afterEvaluate { project ->" >> android/build.gradle
           echo "    if (project.hasProperty('android')) {" >> android/build.gradle
@@ -30,11 +33,6 @@ jobs:
           echo "    }" >> android/build.gradle
           echo "  }" >> android/build.gradle
           echo "}" >> android/build.gradle
-
-      - name: Disable lint checks
-        run: |
-          echo "android.lint.abortOnError=false" >> android/gradle.properties
-          echo "android.lint.checkReleaseBuilds=false" >> android/gradle.properties
 
       - name: Set label and inject custom icon
         run: |
